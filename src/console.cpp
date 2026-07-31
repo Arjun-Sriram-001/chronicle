@@ -2,6 +2,7 @@
 #include "../include/application_state.hpp"
 void display(){
     int count=0;
+    Players player_object;
     while(true){
         std::string cmd="";
         std::cout << "ironhold> ";

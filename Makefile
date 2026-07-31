@@ -12,7 +12,7 @@ all: $(TARGET)
 
 
 $(TARGET): $(SRC)
-	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $(SRC) src/main.cpp -o main
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $(SRC) src/main.cpp -o chronicle
 
 clean:
 	rm -f $(TARGET)
