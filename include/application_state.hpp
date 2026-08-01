@@ -4,22 +4,36 @@
 #include <iostream>
 #include <string>
 #include <vector>
+
+#pragma pack(push,1)
+
+struct PlayerRecord{
+    int id;
+    char username[32];
+    char email[255];
+};
+#pragma pack(pop)
+
+
 class InputBuffer{
     public:
         std::vector<std::string> cmd;
         int index = 0;
+        InputBuffer();
         InputBuffer(const std::string&);
         std::string trimSpace(const std::string&);
 };
 
 class Players{
     public:
-        std::vector<int> id;
-        std::vector<std::string> user_name;
-        std::vector<std::string> mail;
+        std::vector<PlayerRecord> players;
         int index=0;
-        Player(int,std::string&,std::string&);
+        Players();
+        void add_players(int, std::string&, std::string&);
         void list();
+        bool checkPlayer(const int&);
 };
+
+void status(Players&,const std::string&);
 
 #endif

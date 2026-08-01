@@ -2,6 +2,7 @@
 #include "../include/application_state.hpp"
 void display(){
     int count=0;
+    InputBuffer inp;
     Players player_object;
     while(true){
         std::string cmd="";
@@ -9,7 +10,8 @@ void display(){
         getline(std::cin, cmd);
         if(cmd.empty())
             continue;
-        InputBuffer inp(cmd);
+        inp.cmd.push_back(cmd);
+        inp.index++;
         count=inp.index;
         cmd=inp.trimSpace(inp.cmd[inp.index-1]);
         if(cmd == ".help"){
@@ -22,17 +24,17 @@ void display(){
             std::cout << "\nChronicle v0.1 - Ironhold World Engine\n";
         }
         else if(cmd == ".status"){
-            std::cout << "World: offline";
+            std::cout << "World: offline\n";
         }
         else if(cmd == ".quit"){
             std::cout << "The total number of commands executed is: " << count << "\n";
-            exit(0);
+            break;
         }
         else if(cmd[0]=='.'){
             std::cout << "AppState::UNKNOWN\n";
         }
         else{
-            std::cout << "[World command queued: " << cmd << "]\n";
+            status(player_object,cmd);
         }
     }
 }
