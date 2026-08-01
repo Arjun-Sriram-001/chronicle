@@ -21,18 +21,19 @@ class Players{
         std::vector<PlayerRecord> players;
         int index=0;
         Players();
-        void add_players(int, std::string&, std::string&);
-        void list();
-        bool checkPlayer(const int&);
 };
 
 class WorldState{
-    public:
-        Pager pager;
-        uint32_t entity_count;
-        WorldState(const std::string& filename);
+public:
+    Pager pager;
+    uint32_t entity_count;
+    WorldState(const std::string& filename);
+    PlayerRecord* entity_slot(uint32_t index);
+    void add_players(int, std::string&, std::string&);
+    void list();
+    bool checkPlayer(const int&);
 };
 
-void status(Players&,const std::string&);
+void status(WorldState&, const std::string&);
 
 #endif

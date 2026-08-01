@@ -18,7 +18,7 @@ std::string InputBuffer::trimSpace(const std::string& cmd){
 
 Players::Players()=default;
 
-void Players::add_players(int pid, std::string& puser, std::string& pmail){
+void WorldState::add_players(int pid, std::string& puser, std::string& pmail){
     PlayerRecord p;
 
     p.id = pid;
@@ -31,29 +31,37 @@ void Players::add_players(int pid, std::string& puser, std::string& pmail){
         p.email[i] = pmail[i];
     p.email[pmail.size()] = '\0';
 
-    players.push_back(p);
     index+=1;
 }
 
-void Players::list(){
-    for(size_t i=0;i<players.size();i++){
-        std::cout << "[" << players[i].id << "] " << " " << players[i].username << " <" << players[i].email << ">\n";
+void WorldState::list(){
+    for(size_t i=0;i<entity_count;i++){
+        std::cout << "[" << p->id << "] " << " " << p->username << " <" << p->email << ">\n";
     }
     std::cout << index << " entities.\n";
 }
 
-bool Players::checkPlayer(const int& pid){
-    for (const auto& player : players){
-        if (player.id == pid){
-            std::cout << "Duplicate found! Insertion aborted.\n";
-            return false;
-        }
+bool WorldState::checkPlayer(const int& pid){
+   for(uint32_t i=0;i<entity_count;i++){
+    PlayerRecord* p = entity_slot(i);
+    if(p->id==pid)
+        return false;
     }
     return true;
 }
 
-
 WorldState::WorldState(const std::string& filename)
     : pager(filename){
-    entity_count = 0;
+    pager.file.seekg(0, std::ios::end);
+    std::streampos size = pager.file.tellg();
+    entity_count = static_cast<uint32_t>(size) / ENTITY_SIZE;
+    pager.file.seekg(0, std::ios::beg);
+}
+
+PlayerRecord* WorldState::entity_slot(uint32_t index){
+    uint32_t page_num = index / ENTITIES_PER_PAGE;
+    Page* page = pager.get_page(page_num);
+    uint32_t row_offset = index % ENTITIES_PER_PAGE;
+    uint32_t byte_offset = row_offset * ENTITY_SIZE;
+    return reinterpret_cast<PlayerRecord*>(page->data + byte_offset);
 }

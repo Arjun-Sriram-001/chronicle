@@ -1,9 +1,9 @@
 #include <iostream>
 #include "../include/application_state.hpp"
-void display(){
+void display(const std::string& filename){
     int count=0;
     InputBuffer inp;
-    Players player_object;
+    WorldState world(filename);
     while(true){
         std::string cmd="";
         std::cout << "ironhold> ";
@@ -28,6 +28,7 @@ void display(){
         }
         else if(cmd == ".quit"){
             std::cout << "The total number of commands executed is: " << count << "\n";
+            world.pager.close();
             break;
         }
         else if(cmd[0]=='.'){

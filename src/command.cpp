@@ -2,7 +2,7 @@
 #include <sstream>
 
 
-void status(Players& player,const std::string& str){
+void status(WorldState& world,const std::string& str){
     std::stringstream ss(str);
     std::string token;
     std::vector<std::string> result;
@@ -27,13 +27,13 @@ void status(Players& player,const std::string& str){
         else if(result[4].size()>255){
             std::cout << "email too long (max 255 chars).\n";
         }
-        if(player.checkPlayer(stoi(result[2]))){
-            player.add_players(std::stoi(result[2]),result[3],result[4]);
+        if(world.checkPlayer(stoi(result[2]))){
+            world.add_players(std::stoi(result[2]),result[3],result[4]);
             std::cout << "Spawned player 1.\n";
             std::cout << sizeof(result);
         }
     }
     else{
-        player.list();
+        world.list();
     }
 }
