@@ -4,16 +4,8 @@
 #include <iostream>
 #include <string>
 #include <vector>
-
-#pragma pack(push,1)
-
-struct PlayerRecord{
-    int id;
-    char username[32];
-    char email[255];
-};
-#pragma pack(pop)
-
+#include "entity.hpp"
+#include "pager.hpp"
 
 class InputBuffer{
     public:
@@ -32,6 +24,13 @@ class Players{
         void add_players(int, std::string&, std::string&);
         void list();
         bool checkPlayer(const int&);
+};
+
+class WorldState{
+    public:
+        Pager pager;
+        uint32_t entity_count;
+        WorldState(const std::string& filename);
 };
 
 void status(Players&,const std::string&);

@@ -49,5 +49,11 @@ bool Players::checkPlayer(const int& pid){
             return false;
         }
     }
-    return false;
+    return true;
+}
+
+
+WorldState::WorldState(const std::string& filename)
+    : pager(filename){
+    entity_count = 0;
 }

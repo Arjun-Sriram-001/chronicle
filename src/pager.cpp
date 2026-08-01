@@ -12,15 +12,16 @@ Pager::Pager(const std::string& filename){
 }
 
 Page* Pager::get_page(uint32_t page_num){
+    if (page_num >= MAX_PAGES)
+        return nullptr;
     if(pages[page_num]!=NULL){
         return pages[page_num];
     }
     else{
-        Pages* page=new Page;
+        Page* page=new Page;
         uint32_t offset = page_num * PAGE_SIZE;
-        file.seekg(file, offset, SEEK_SET);
-        typedef char Page[PAGE_SIZE];
-        file.read(page, PAGE_SIZE, 1, file);
+        file.seekg(offset, std::ios::beg);    
+        file.read(page->data, PAGE_SIZE);
         pages[page_num]=page;
         return page;
     }
@@ -30,8 +31,7 @@ void Pager::write_page(uint32_t page_num){
         return;
     uint32_t offset = page_num * PAGE_SIZE;
     file.seekp(offset);
-    file.write(reinterpret_cast<char*>(pages[page_num]), PAGE_SIZE);
-    file.flush();
+    file.write(pages[page_num]->data, PAGE_SIZE);    file.flush();
 }
 void Pager::close(){
     for(size_t i=0;i<MAX_PAGES;i++){
@@ -43,4 +43,3 @@ void Pager::close(){
     }
     file.close();
 }
-
